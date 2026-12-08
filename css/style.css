@@ -52,9 +52,6 @@ h1, h2, h3, p { margin-top: 0; }
 .hero::after { position: absolute; z-index: -1; right: 0; bottom: 0; left: 0; height: 20%; content: ""; background: linear-gradient(0deg, var(--brown), transparent); }
 .hero-copy { position: relative; z-index: 2; width: min(49%, 620px); padding-block: 2rem; }
 .eyebrow { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.4rem; color: var(--blue-deep); font-size: .59rem; font-weight: 700; letter-spacing: .18em; }
-.hero-label { gap: .8rem; margin-bottom: 1.7rem; color: rgba(232, 220, 203, .75); font-size: .56rem; letter-spacing: .15em; }
-.hero-label span { color: var(--champagne); }
-.hero-label i { width: 20px; height: 1px; background: var(--blue-light); }
 .hero h1 { max-width: 650px; margin-bottom: 1.35rem; color: var(--champagne); font: 400 clamp(3.3rem, 5.2vw, 5.5rem)/.98 var(--serif); letter-spacing: -.045em; }
 .hero h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 .hero-description { max-width: 440px; margin-bottom: 1.8rem; color: rgba(232, 220, 203, .76); font-size: .83rem; line-height: 1.8; }
@@ -67,9 +64,9 @@ h1, h2, h3, p { margin-top: 0; }
 .text-link { display: inline-flex; align-items: center; gap: .7rem; padding-bottom: .42rem; border-bottom: 1px solid rgba(232, 220, 203, .42); color: var(--champagne); font-size: .7rem; transition: gap .2s ease, border-color .2s ease; }
 .text-link:hover { gap: 1rem; border-color: var(--blue-light); }
 .text-link span { color: var(--blue-light); font-size: .95rem; }
-.hero-portrait { position: absolute; z-index: -2; inset: 0 0 0 34%; overflow: hidden; }
+.hero-portrait { position: absolute; z-index: 0; inset: 0 0 0 34%; overflow: hidden; }
 .portrait-light { position: absolute; inset: 0; background: radial-gradient(ellipse at 68% 38%, rgba(215, 169, 154, .18), transparent 48%); }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right center; filter: brightness(.94) saturate(.88) contrast(1.01); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .12) 36%, rgba(0, 0, 0, .42) 52%, #000 68%, #000 92%, rgba(0, 0, 0, .82) 100%); }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right center; filter: brightness(.94) saturate(.88) contrast(1.01); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .2) 12%, rgba(0, 0, 0, .7) 30%, #000 45%, #000 92%, rgba(0, 0, 0, .82) 100%); }
 .scroll-cue { position: absolute; bottom: 1.8rem; left: var(--page-gutter); width: 42px; height: 1px; background: rgba(232, 220, 203, .4); }
 .scroll-cue span { display: block; width: 18px; height: 1px; background: var(--blue-light); transition: width .2s ease; }
 .scroll-cue:hover span { width: 42px; }
@@ -248,14 +245,14 @@ h1, h2, h3, p { margin-top: 0; }
   .primary-navigation > a:not(.header-cta)::after { bottom: 0; }
   .header-cta { justify-content: space-between; margin-top: .5rem; padding: 1rem; font-size: .75rem; }
 
-  .hero { display: flex; min-height: 0; flex-direction: column; align-items: stretch; padding: 0 var(--page-gutter) 2.8rem; }
+  .hero { min-height: 0; flex-direction: column; align-items: stretch; padding: 0 var(--page-gutter) 2.8rem; }
   .hero::before { background: linear-gradient(90deg, rgba(43, 29, 25, .82) 0%, rgba(43, 29, 25, .35) 48%, rgba(43, 29, 25, .08) 100%), linear-gradient(0deg, var(--brown) 0%, rgba(43, 29, 25, .92) 19%, rgba(43, 29, 25, .2) 53%, rgba(43, 29, 25, .05) 100%), radial-gradient(ellipse at 72% 31%, rgba(215, 169, 154, .22), transparent 47%); }
   .hero::after { height: 14%; }
-  .hero-portrait { position: relative; z-index: 0; inset: auto; align-self: stretch; width: calc(100% + var(--page-gutter)); height: clamp(220px, 68vw, 320px); max-height: 330px; margin: 0 calc(-1 * var(--page-gutter)) -2.2rem auto; mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%); }
-  .hero-photo { object-position: right center; filter: brightness(.94) saturate(.88) contrast(1.01); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .12) 36%, rgba(0, 0, 0, .42) 52%, #000 68%, #000 94%, rgba(0, 0, 0, .86) 100%); }
+  .hero-portrait { position: relative; z-index: 0; inset: auto; order: 1; align-self: center; width: min(100%, 560px); height: auto; margin: clamp(1.5rem, 6vw, 2.4rem) auto 0; overflow: visible; }
+  .hero-portrait::after { position: absolute; z-index: 2; inset: 0; content: ""; background: linear-gradient(90deg, var(--brown), transparent 17%, transparent 83%, var(--brown)), linear-gradient(0deg, var(--brown), transparent 28%); pointer-events: none; }
+  .hero-photo { position: relative; inset: auto; display: block; width: auto; height: auto; max-width: 100%; max-height: min(65svh, 560px); object-position: center; mask-image: none; }
   .portrait-light { background: radial-gradient(ellipse at 68% 35%, rgba(215, 169, 154, .16), transparent 48%), linear-gradient(0deg, var(--brown), transparent 68%); }
-  .hero-copy { width: min(100%, 560px); padding: 0; }
-  .hero-label { max-width: 330px; flex-wrap: wrap; row-gap: .35rem; margin-bottom: 1.4rem; font-size: .49rem; }
+  .hero-copy { order: 2; width: min(100%, 560px); padding: 0; }
   .hero h1 { max-width: 530px; margin-bottom: 1.1rem; font-size: clamp(3rem, 9.5vw, 4.7rem); }
   .hero-description { max-width: 410px; font-size: .77rem; line-height: 1.7; }
   .hero-actions { gap: 1rem; }
