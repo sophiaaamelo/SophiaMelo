@@ -36,7 +36,7 @@ if (menuToggle && navigation) {
 }
 
 const revealTargets = document.querySelectorAll(
-  ".section-kicker, .about-copy, .purpose-copy, .solution-intro, .benefit-item, .showcase-heading, .showcase-project, .showcase-disclaimer, .contact-inner > *"
+  ".section-kicker, .about-copy, .purpose-copy, .solution-intro, .benefit-item, .publication-intro, .publication-option, .publication-note, .showcase-heading, .showcase-project, .showcase-disclaimer, .contact-inner > *"
 );
 
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
